@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Q2 Earnings – Interactive Report (RevealJS)</title>
+
+    <!-- RevealJS core & theme (CDN) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css" id="theme" />
+
+    <!-- Code syntax highlighting (built-in highlight.js theme) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css" />
+
+    <style>
+      /* Custom tweaks for a clean, modern look */
+      :root {
+        --r-main-font: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        --r-heading-font: var(--r-main-font);
+      }
+      .reveal .slides section h1, .reveal .slides section h2 { letter-spacing: 0.3px; }
+      .byline { font-size: 0.6em; color: #666; margin-top: 0.5rem; }
+      .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .kpi > div { border: 1px solid #eee; border-radius: 12px; padding: 1rem; box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+      .kpi .value { font-size: 2rem; font-weight: 700; }
+      .kpi .label { color: #666; }
+      .chart { height: 380px; }
+
+      /* Dark background slide example */
+      section.has-dark-background { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- Title Slide (shows email) -->
+        <section>
+          <h1>Quarterly Earnings Report</h1>
+          <h2>Q2 FY2025</h2>
+          <p class="byline">Prepared by: Technical Consultant</p>
+          <p class="byline">Contact: <strong>23f1000028@ds.study.iitm.ac.in</strong></p>
+          <aside class="notes">
+            Welcome and thank you. In this deck we'll cover top-line growth, profitability, cash flow, and outlook. Use arrow keys to navigate; press <kbd>S</kbd> for speaker notes.
+          </aside>
+        </section>
+
+        <!-- Markdown slide (Requirement: at least one markdown slide) -->
+        <section data-markdown>
+          <textarea data-template>
+## Agenda
+
+- Financial Highlights *(Revenue, EBITDA, EPS)*
+- Segment Performance *(Retail, Institutional)*
+- Cash Flow & Liquidity
+- Risk & Sensitivity
+- FY2025 Guidance
+
+---
+
+### KPI Snapshot
+
+- **Revenue YoY:** **+14.8%**
+- **EBITDA Margin:** **22.1%**
+- **FCF Conversion:** **91%**
+          </textarea>
+          <aside class="notes">Keep this slide up while framing the story arc for the quarter.</aside>
+        </section>
+
+        <!-- Animated fragments (Requirement) -->
+        <section>
+          <h2>Key Drivers (YoY)</h2>
+          <ul>
+            <li class="fragment">Transaction volumes up **12%**</li>
+            <li class="fragment">Cost-to-income ratio improved **110 bps**</li>
+            <li class="fragment fade-up">Lower credit provisions (**-18%**)</li>
+          </ul>
+          <aside class="notes">Reveal each driver with context; call out sustainability of each trend.</aside>
+        </section>
+
+        <!-- KPI Grid (static example layout) -->
+        <section>
+          <h2>Financial Highlights</h2>
+          <div class="kpi">
+            <div>
+              <div class="value">₹ 4,820 Cr</div>
+              <div class="label">Revenue (+14.8% YoY)</div>
+            </div>
+            <div>
+              <div class="value">22.1%</div>
+              <div class="label">EBITDA Margin</div>
+            </div>
+            <div>
+              <div class="value">₹ 13.2</div>
+              <div class="label">EPS (Diluted)</div>
+            </div>
+          </div>
+          <aside class="notes">Figures are illustrative; replace with actuals before publishing.</aside>
+        </section>
+
+        <!-- Code sample with syntax highlighting (Requirement) -->
+        <section>
+          <h2>Reconciliation Snippet (Pandas)</h2>
+          <pre><code class="language-python" data-line-numbers>
+import pandas as pd
+
+# Load ledger and reporting extracts
+ledger = pd.read_csv("data/ledger.csv")
+report = pd.read_csv("data/report.csv")
+
+# Normalize account keys and reconcile
+ledger["acct"] = ledger["acct"].str.strip().str.upper()
+report["acct"] = report["acct"].str.strip().str.upper()
+
+diff = (
+    ledger.groupby("acct")["amount"].sum()
+    .sub(report.groupby("acct")["amount"].sum(), fill_value=0)
+    .reset_index(name="variance")
+)
+
+# Flag materiality threshold (₹10L)
+diff["material"] = (diff["variance"].abs() >= 1_000_000)
+print(diff.sort_values("variance", ascending=False).head(10))
+          </code></pre>
+          <aside class="notes">Walk through how we ensure financial controls: normalization, grouping, variance, materiality rules.</aside>
+        </section>
+
+        <!-- Math (Requirement: financial formulas) -->
+        <section>
+          <h2>Financial Formulas</h2>
+          <p>Net Present Value (NPV):</p>
+          <p>\[ \mathrm{NPV} = \sum_{t=1}^{T} \frac{CF_t}{(1+r)^t} - C_0 \]</p>
+          <p>Compound Annual Growth Rate (CAGR):</p>
+          <p>\[ \mathrm{CAGR} = \left(\frac{V_{\text{end}}}{V_{\text{start}}}\right)^{\tfrac{1}{n}} - 1 \]</p>
+          <p>Sharpe Ratio:</p>
+          <p>\[ S = \frac{E[R_p - R_f]}{\sigma_p} \]</p>
+          <aside class="notes">Briefly derive interpretations: discount rate sensitivity for NPV, horizon effects for CAGR, and risk-adjusted return via Sharpe.</aside>
+        </section>
+
+        <!-- Live demo placeholder (lazy iframe) -->
+        <section>
+          <h2>Live Dashboard (Optional)</h2>
+          <iframe data-src="https://example.com/earnings-dashboard" data-preload style="width:100%;height:70vh;border:0;border-radius:12px;"></iframe>
+          <aside class="notes">If internet is available, this shows a live KPI dashboard.</aside>
+        </section>
+
+        <!-- Dark slide with fragments stacked -->
+        <section data-background-color="#111" class="has-dark-background">
+          <h2>Risk Sensitivity</h2>
+          <div class="r-stack">
+            <div class="fragment">Base case guidance</div>
+            <div class="fragment">Rate +100 bps scenario</div>
+            <div class="fragment">Volume -5% downside</div>
+          </div>
+          <aside class="notes">Use this slide to discuss scenario planning.</aside>
+        </section>
+
+        <!-- Closing -->
+        <section>
+          <h2>Q&A</h2>
+          <p>Contact: <strong>23f1000028@ds.study.iitm.ac.in</strong></p>
+          <aside class="notes">Invite questions and reference appendix if needed.</aside>
+        </section>
+      </div>
+    </div>
+
+    <!-- RevealJS core JS (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+
+    <!-- Plugins: Markdown, Highlight, Math, Notes -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.06,
+        controls: true,
+        progress: true,
+        hash: true,
+        transition: "slide",
+        plugins: [ RevealMarkdown, RevealHighlight, RevealMath, RevealNotes ],
+        // MathJax config (Reveal Math plugin uses MathJax v3 by default)
+        math: {
+          mathjax: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+          tex: {
+            inlineMath: [["$","$"], ["\\(","\\)"]]
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
